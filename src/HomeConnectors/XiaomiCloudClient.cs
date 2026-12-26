@@ -203,6 +203,14 @@ public sealed class XiaomiCloudClient : IDisposable
         }
     }
 
+    /// <summary>
+    /// Whether a refusal means "sign in again". Besides 401 and 403, the cloud
+    /// answers an old service token with 426 and SERVICETOKEN_EXPIRED in plain text.
+    /// </summary>
+    internal static bool IsSessionExpired(HttpStatusCode status, string body) =>
+        status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden
+        || (status == HttpStatusCode.UpgradeRequired && body.Contains("SERVICETOKEN_EXPIRED", StringComparison.Ordinal));
+
     /// <summary>A signed, encrypted call to <c>/app/{path}</c>; the reply's <c>result</c> on code 0.</summary>
     public async Task<HomeReply<JsonElement>> CallAsync(string path, object data, CancellationToken cancellationToken)
     {
@@ -258,7 +266,7 @@ public sealed class XiaomiCloudClient : IDisposable
             using var response = await _http.SendAsync(request, cancellationToken).ConfigureAwait(false);
             var text = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
 
-            if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+            if (IsSessionExpired(response.StatusCode, text))
             {
                 return HomeReply.Failure<JsonElement>(HomeReplyCodes.Unauthorized, "A sessão Xiaomi expirou. Entre de novo pelo QR.");
             }

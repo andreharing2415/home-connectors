@@ -27,6 +27,15 @@ public sealed class XiaomiCloudAndMapTests
     }
 
     [TestMethod]
+    [DataRow(401, "", true)]
+    [DataRow(403, "", true)]
+    [DataRow(426, """{"code":0,"message":"SERVICETOKEN_EXPIRED"}""", true)]
+    [DataRow(426, "", false)]
+    [DataRow(500, "", false)]
+    public void An_expired_session_is_told_apart_from_a_cloud_failure(int status, string body, bool expired) =>
+        Assert.AreEqual(expired, XiaomiCloudClient.IsSessionExpired((System.Net.HttpStatusCode)status, body));
+
+    [TestMethod]
     public void Signed_nonce_and_signature_match_the_reference()
     {
         var ssecurity = Convert.ToBase64String([.. Enumerable.Range(16, 16).Select(i => (byte)i)]);
