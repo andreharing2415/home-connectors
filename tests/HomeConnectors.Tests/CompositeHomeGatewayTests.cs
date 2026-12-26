@@ -137,7 +137,9 @@ public sealed class CompositeHomeGatewayTests
 
             var zagonel = new ZagonelHomeGateway(new ZagonelMqttClient(clock), clock);
 
-            Gateway = new CompositeHomeGateway(tuya, tholz, hikvision, xiaomi, blueRiiot, daikin, goodWe, zagonel);
+            var lgThinQ = new LgThinQHomeGateway(new LgThinQCloudClient(new HttpClient(), new EmptyCredentialStore()), clock);
+
+            Gateway = new CompositeHomeGateway(tuya, tholz, hikvision, xiaomi, blueRiiot, daikin, goodWe, zagonel, lgThinQ);
         }
 
         public CompositeHomeGateway Gateway { get; }

@@ -19,7 +19,8 @@ namespace HomeConnectors.Adapters;
 /// to its miIO adapter, <see cref="HomeProvider.BlueRiiot"/> to its cloud reader,
 /// <see cref="HomeProvider.Daikin"/> to its LAN module,
 /// <see cref="HomeProvider.GoodWe"/> to its Modbus reader, and
-/// <see cref="HomeProvider.Zagonel"/> to its cloud MQTT broker. Everything else —
+/// <see cref="HomeProvider.Zagonel"/> to its cloud MQTT broker,
+/// <see cref="HomeProvider.LgThinQ"/> to its cloud API. Everything else —
 /// including <see cref="HomeProvider.GoogleNest"/>, which has no adapter of its
 /// own — goes to <see cref="TuyaHomeGateway"/>, which already refuses a device
 /// whose provider is not its own.
@@ -33,7 +34,8 @@ public sealed class CompositeHomeGateway(
     BlueRiiotHomeGateway blueRiiot,
     DaikinHomeGateway daikin,
     GoodWeHomeGateway goodWe,
-    ZagonelHomeGateway zagonel) : IHomeDeviceGateway
+    ZagonelHomeGateway zagonel,
+    LgThinQHomeGateway lgThinQ) : IHomeDeviceGateway
 {
     private readonly IHomeDeviceGateway _tuya = tuya ?? throw new ArgumentNullException(nameof(tuya));
     private readonly IHomeDeviceGateway _tholz = tholz ?? throw new ArgumentNullException(nameof(tholz));
@@ -43,6 +45,7 @@ public sealed class CompositeHomeGateway(
     private readonly IHomeDeviceGateway _daikin = daikin ?? throw new ArgumentNullException(nameof(daikin));
     private readonly IHomeDeviceGateway _goodWe = goodWe ?? throw new ArgumentNullException(nameof(goodWe));
     private readonly IHomeDeviceGateway _zagonel = zagonel ?? throw new ArgumentNullException(nameof(zagonel));
+    private readonly IHomeDeviceGateway _lgThinQ = lgThinQ ?? throw new ArgumentNullException(nameof(lgThinQ));
 
     public bool IsConfigured(HomeProvider provider) => For(provider).IsConfigured(provider);
 
@@ -70,6 +73,7 @@ public sealed class CompositeHomeGateway(
         HomeProvider.Daikin => _daikin,
         HomeProvider.GoodWe => _goodWe,
         HomeProvider.Zagonel => _zagonel,
+        HomeProvider.LgThinQ => _lgThinQ,
         _ => _tuya,
     };
 }

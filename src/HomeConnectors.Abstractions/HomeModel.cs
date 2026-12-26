@@ -82,6 +82,16 @@ public enum HomeProvider
     /// and the hub only sets that target — no cloud command opens the valve.
     /// </summary>
     Zagonel,
+
+    /// <summary>
+    /// An LG air conditioner on the ThinQ account, through LG's official ThinQ
+    /// Connect cloud API. <see cref="HomeDevice.Id"/> is the API's deviceId.
+    /// <see cref="HomeCredentials.AccessId"/> is a client id made up once (any
+    /// UUID), <see cref="HomeCredentials.Secret"/> the personal access token from
+    /// connect-pat.lgthinq.com, and <see cref="HomeCredentials.Region"/> the
+    /// account's country (<c>BR</c>).
+    /// </summary>
+    LgThinQ,
 }
 
 /// <summary>
@@ -184,7 +194,7 @@ public sealed record HomeDevice(
     /// climate device has one and a lamp does not.
     /// </summary>
     public bool HasSetpoint => !string.IsNullOrWhiteSpace(TemperatureCode)
-        || (Provider is (HomeProvider.Tholz or HomeProvider.Daikin or HomeProvider.Zagonel) && Class == HomeDeviceClass.Climate);
+        || (Provider is (HomeProvider.Tholz or HomeProvider.Daikin or HomeProvider.Zagonel or HomeProvider.LgThinQ) && Class == HomeDeviceClass.Climate);
 
     /// <summary>The lowest setpoint the executor will send, per device or the air-conditioner default.</summary>
     public int MinSetpoint => MinTemperature ?? HomeCommand.MinimumTemperature;

@@ -35,6 +35,8 @@ public static class HomeConnectorsServiceCollectionExtensions
         services.TryAddSingleton<GoodWeHomeGateway>();
         services.TryAddSingleton<ZagonelMqttClient>();
         services.TryAddSingleton<ZagonelHomeGateway>();
+        services.TryAddSingleton<LgThinQCloudClient>();
+        services.TryAddSingleton<LgThinQHomeGateway>();
 
         services.TryAddSingleton<HomeConnectors.IHomeDeviceGateway>(provider => new CompositeHomeGateway(
             provider.GetRequiredService<TuyaHomeGateway>(),
@@ -44,7 +46,8 @@ public static class HomeConnectorsServiceCollectionExtensions
             provider.GetRequiredService<BlueRiiotHomeGateway>(),
             provider.GetRequiredService<DaikinHomeGateway>(),
             provider.GetRequiredService<GoodWeHomeGateway>(),
-            provider.GetRequiredService<ZagonelHomeGateway>()));
+            provider.GetRequiredService<ZagonelHomeGateway>(),
+            provider.GetRequiredService<LgThinQHomeGateway>()));
 
         return services;
     }

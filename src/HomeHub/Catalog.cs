@@ -95,7 +95,7 @@ public sealed class CatalogOptionsValidator : IValidateOptions<CatalogOptions>
             }
 
             if (device.Class == HomeDeviceClass.Climate
-                && device.Provider is not (HomeProvider.Tholz or HomeProvider.Daikin or HomeProvider.Zagonel)
+                && device.Provider is not (HomeProvider.Tholz or HomeProvider.Daikin or HomeProvider.Zagonel or HomeProvider.LgThinQ)
                 && string.IsNullOrWhiteSpace(device.TemperatureCode))
             {
                 failures.Add($"{device.Name} é Climate e precisa de TemperatureCode (normalmente temp_set).");
